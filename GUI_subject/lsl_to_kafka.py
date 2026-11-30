@@ -40,6 +40,7 @@ TOPIC_NAME = getattr(config, 'KAFKA_TOPIC_BIOSIGNALS', 'biosignal-data')
 TARGET_CHANNELS = {
     "gsr": "GSR_Skin_Conductance",
     "ppg": "PPG_A1",
+    "hr": "PPGtoHR",
 }
 
 def delivery_report(err, msg):
@@ -125,7 +126,6 @@ def run_lsl(session_config: dict):
             payload = {
                 "participation_id": participation_id,
                 "ts": ts_ms,
-                "hr": 75.0
             }
 
             for json_key, (idx, _) in channel_indices.items():
