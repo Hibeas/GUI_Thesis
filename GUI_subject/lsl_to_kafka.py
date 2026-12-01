@@ -62,7 +62,7 @@ def run_lsl(session_config: dict):
         'bootstrap.servers': config.KAFKA_SERVER,
         'broker.address.family': 'v4',
         'compression.type': 'lz4',
-        'linger.ms': 50,
+        'linger.ms': 100,
         'batch.size': 32768,
         'acks': 1
     })
