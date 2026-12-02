@@ -85,7 +85,6 @@ def run_lsl(session_config: dict):
     info = inlet.info()
 
     warsaw_offset_sec = datetime.now(WARSAW_TZ).utcoffset().total_seconds()
-    time_offset = (time.time() + warsaw_offset_sec) - local_clock()
     print(f"[LSL] Połączono ze strumieniem: '{info.name()}' ({info.channel_count()} kanałów, {info.nominal_srate()} Hz)")
 
     ch_elem = info.desc().child("channels").child("channel")
@@ -121,7 +120,7 @@ def run_lsl(session_config: dict):
                 continue
 
             count += 1
-            ts_ms = int((ts_lsl + time_offset) * 1000)
+            ts_ms = int((time.time() + warsaw_offset_sec) * 1000)
 
             payload = {
                 "participation_id": participation_id,
